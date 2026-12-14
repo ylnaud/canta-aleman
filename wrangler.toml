@@ -5,7 +5,8 @@
 # Ajustes en el panel: Build command `npm run build`,
 # Deploy command `npx wrangler deploy`, raíz `/`.
 name = "canta-aleman"
-compatibility_date = "2026-12-14"
+compatibility_date = "2026-08-26"
 
 [assets]
 directory = "./_site"
+html_handling = "auto-trailing-slash"
