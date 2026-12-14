@@ -2,7 +2,7 @@
    Páginas: primero la red (así las correcciones llegan enseguida) y, si no
    hay conexión, la copia guardada. Assets: copia guardada y actualización
    en segundo plano. */
-const CACHE = "canta-aleman-v4";
+const CACHE = "canta-aleman-v5";
 const ASSETS = ["./", "index.html", "assets/styles.css", "assets/app.js", "assets/monetization.js", "premium/", "privacidad/", "manifest.webmanifest", "icon.svg"];
 
 self.addEventListener("install", event => {

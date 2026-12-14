@@ -2,7 +2,7 @@
   "name": "canta-aleman",
   "version": "1.0.0",
   "private": true,
-  "description": "Aprende alemán con canciones: guía por frases en español y ejercicios sin API ni IA. Hecho con Eleventy.",
+  "description": "Aprende alemán con canciones: guía por frases en español, diccionario local, MyMemory opcional por frase y ejercicios sin IA. Hecho con Eleventy.",
   "scripts": {
     "build": "eleventy",
     "start": "eleventy --serve",

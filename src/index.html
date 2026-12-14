@@ -62,7 +62,7 @@
         <button id="btn-ejemplo" type="button">Usar frases de ejemplo</button>
         <button id="btn-borrar" class="ghost" type="button">Borrar texto</button>
       </div>
-      <p class="hint">Tu texto y tu progreso se guardan solo en este navegador (localStorage). Nada se envía a ningún servidor.</p>
+      <p class="hint">Tu texto y tu progreso se guardan en este navegador (localStorage). Por defecto no se envía nada: solo si pulsas «Buscar traducción (MyMemory)» en una frase desconocida, se envía solo esa frase.</p>
     </section>
 
     <section class="card hidden" id="guia-card" aria-labelledby="paso2">
@@ -95,7 +95,7 @@
     </section>
     {% if site.adsenseSlotFooter %}<aside class="ad-slot" data-ad-slot="{{ site.adsenseSlotFooter }}" aria-label="Publicidad" hidden><span>Publicidad</span></aside>{% endif %}
     <footer>
-      <p><strong>{{ site.name }}</strong> funciona hoy sin cuentas y sin claves. Las frases desconocidas no se inventan: puedes escribir su significado y quedará guardado.</p>
+      <p><strong>{{ site.name }}</strong> funciona sin cuentas, sin claves y sin IA. Primero usa su diccionario local; las frases desconocidas no se inventan: puedes escribir su significado o buscar solo esa frase en MyMemory si pulsas su botón.</p>
       <p><a href="premium/">Premium</a> · <a href="privacidad/">Privacidad</a></p>
     </footer>
   </main>

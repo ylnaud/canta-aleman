@@ -102,7 +102,93 @@ assert.ok(!fs.existsSync(path.join(__dirname, "../src/ads.txt")), "no debe exist
 const appJs = fs.readFileSync(path.join(__dirname, "../src/assets/app.js"), "utf8");
 assert.match(appJs, /songMeanings\[key\]/, "la guía de canciones se usa al buscar significados");
 const swJs = fs.readFileSync(path.join(__dirname, "../src/sw.js"), "utf8");
-assert.match(swJs, /canta-aleman-v4/, "caché renovada para que llegue la corrección");
+assert.match(swJs, /canta-aleman-v5/, "caché renovada para que llegue la corrección");
 assert.match(swJs, /isPage/, "las páginas se piden primero a la red");
 
-console.log("OK: todas las pruebas de Canta Alemán pasan.");
+// Diccionario local ampliado: palabras, frases y formas comunes de canciones
+assert.ok(Object.keys(app.WORDS).length >= 450, "diccionario de palabras ampliado");
+assert.ok(Object.keys(app.PHRASEBOOK).length >= 140, "fraseario ampliado");
+assert.strictEqual(app.WORDS.herz[0], "corazón");
+assert.strictEqual(app.WORDS.bleibe[0], "me quedo");
+assert.strictEqual(app.WORDS.augen[0], "ojos");
+assert.strictEqual(app.PHRASEBOOK["bleib bei mir"], "Quédate conmigo.");
+assert.strictEqual(app.PHRASEBOOK["ich spreche ein bisschen deutsch"], "Hablo un poco de alemán.");
+
+// MyMemory: URL solo de una frase, alemán→español, memoria humana (mt=0)
+const memoryUrl = new URL(app.buildMyMemoryUrl("Ich bleibe bei dir."));
+assert.strictEqual(memoryUrl.origin + memoryUrl.pathname, "https://api.mymemory.translated.net/get");
+assert.strictEqual(memoryUrl.searchParams.get("q"), "Ich bleibe bei dir.");
+assert.strictEqual(memoryUrl.searchParams.get("langpair"), "de|es");
+assert.strictEqual(memoryUrl.searchParams.get("mt"), "0");
+assert.strictEqual(app.buildMyMemoryUrl("ä".repeat(251)), null, "500 bytes UTF-8 como máximo");
+assert.strictEqual(app.utf8ByteLength("ä"), 2);
+
+// MyMemory: respuesta humana, cuota y sin resultado
+assert.deepStrictEqual(
+  app.parseMyMemoryResponse({
+    responseStatus: 200,
+    responseData: { translatedText: "Me quedo contigo." },
+    matches: [{ translation: "Me quedo contigo.", quality: "90", "usage-count": "3" }]
+  }, "Ich bleibe bei dir."),
+  { ok: true, suggestion: "Me quedo contigo.", source: "MyMemory" });
+assert.strictEqual(app.parseMyMemoryResponse({
+    responseStatus: 200,
+    responseData: { translatedText: "Quédate con nosotros.", match: 0.75 },
+    matches: [
+      { translation: "Quédate con nosotros.", quality: "0", match: 0.75 },
+      { translation: "Otra frase distinta.", quality: "74", match: 0.51 }
+    ]
+  }, "Bleib bei mir.").suggestion, "Quédate con nosotros.",
+  "manda la mejor coincidencia de MyMemory, no solo la calidad");
+assert.strictEqual(app.parseMyMemoryResponse(
+  { responseStatus: 403, quotaFinished: true, responseData: { translatedText: "QUOTA" } },
+  "Ich bleibe bei dir.").code, "quota");
+assert.strictEqual(app.parseMyMemoryResponse(
+  { responseStatus: 200, responseData: { translatedText: "Ich bleibe bei dir." }, matches: [] },
+  "Ich bleibe bei dir.").code, "no-match");
+
+// UI/privacidad: botón opcional claro, sin envío automático de la canción
+assert.match(appJs, /Buscar traducción \(MyMemory\)/);
+assert.match(appJs, /mymemory-cache/, "la sugerencia se cachea en el navegador");
+assert.match(appJs, /aria-live="polite"/, "estado accesible de la búsqueda");
+assert.match(indexHtml, /solo si pulsas «Buscar traducción \(MyMemory\)»/);
+const privacyHtml = fs.readFileSync(path.join(__dirname, "../src/privacidad.html"), "utf8");
+assert.match(privacyHtml, /MyMemory opcional/);
+assert.match(privacyHtml, /No se envía toda la canción/);
+
+(async () => {
+  let calls = 0;
+  const okFetch = async (url) => {
+    calls++;
+    assert.match(String(url), /langpair=de%7Ces/);
+    assert.match(String(url), /mt=0/);
+    return { ok: true, status: 200, json: async () => ({
+      responseStatus: 200,
+      responseData: { translatedText: "Quédate conmigo." },
+      matches: [{ translation: "Quédate conmigo.", quality: "95" }]
+    }) };
+  };
+  const found = await app.fetchMyMemoryTranslation("Bleib bei mir.", { fetchImpl: okFetch });
+  assert.strictEqual(found.ok, true);
+  assert.strictEqual(found.suggestion, "Quédate conmigo.");
+  assert.strictEqual(calls, 1);
+
+  const tooLong = await app.fetchMyMemoryTranslation("a".repeat(501), { fetchImpl: okFetch });
+  assert.strictEqual(tooLong.code, "too-long");
+  assert.strictEqual(calls, 1, "una frase demasiado larga no se envía");
+
+  const offline = await app.fetchMyMemoryTranslation("Bleib bei mir.", {
+    fetchImpl: async () => { throw new Error("network down"); }
+  });
+  assert.strictEqual(offline.code, "offline");
+
+  const quota = await app.fetchMyMemoryTranslation("Bleib bei mir.", {
+    fetchImpl: async () => ({ ok: false, status: 429, json: async () => ({}) })
+  });
+  assert.strictEqual(quota.code, "quota");
+
+  console.log("OK: todas las pruebas de Canta Alemán pasan.");
+})().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

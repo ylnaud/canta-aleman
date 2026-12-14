@@ -43,6 +43,10 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .frase .tools button{padding:.45rem .85rem;min-height:42px;font-size:.95rem}
 .meaning-edit{display:flex;gap:.5rem;margin-top:.6rem}
 .meaning-edit input{flex:1;min-width:0;font:inherit;padding:.6rem .8rem;border:2px solid var(--line);border-radius:10px}
+.mymemory-box{margin-top:.7rem;padding:.8rem;border:1px dashed #b8a86f;border-radius:12px;background:#fffaf0}
+.mymemory-box .hint{margin:.55rem 0 0}
+.mymemory-status{margin:.55rem 0 0;color:#274b41;font-weight:600}
+.mymemory-status:empty{display:none}
 .vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.6rem}
 .vocab div,.vocab-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem}
 .vocab-item{font:inherit;font-weight:400;color:var(--ink);text-align:left;cursor:pointer;min-height:0}

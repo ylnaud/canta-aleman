@@ -2,15 +2,15 @@
 
 Aprende alemán con canciones: frases, pronunciación, ejercicios de rellenar huecos y repetición inteligente cuando fallas.
 
-**Sin API y sin IA.** Todo funciona en el navegador:
+**Diccionario propio primero y sin IA.** La guía y los ejercicios funcionan en el navegador:
 
 1. Eliges una de las **canciones que ya vienen en la app** o pegas tu propio texto o canción en alemán.
 2. Primero ves una **guía por frases**: idea general en español, cada frase completa en alemán con su significado completo en español debajo, pronunciación aproximada y botones para escuchar normal o despacio (voz del dispositivo).
 3. Después haces **ejercicios** generados desde el texto: rellenar huecos, elegir la palabra que falta, ordenar palabras y dictado.
 4. Lo que fallas vuelve a salir hasta que lo aciertas **dos veces seguidas**. Tu progreso y tus errores se guardan en `localStorage`.
-5. Las frases que el fraseario local no conoce **no se inventan**: puedes escribir su significado y quedará guardado en tu móvil.
+5. Las frases que el diccionario local no conoce **no se inventan**: puedes escribir su significado o pulsar «Buscar traducción (MyMemory)» para enviar solo esa frase a MyMemory (memoria humana, `mt=0`, sin clave ni pago). La sugerencia es editable y queda en caché local para no repetir la consulta.
 
-Está hecha con **[Eleventy (11ty)](https://www.11ty.dev/)**: las canciones precargadas viven en `src/_data/canciones.js` y Eleventy genera la web estática en `_site/`, con PWA básica para funcionar sin conexión después de la primera visita. No necesita cuentas, claves ni servidor.
+Está hecha con **[Eleventy (11ty)](https://www.11ty.dev/)**: las canciones precargadas viven en `src/_data/canciones.js` y Eleventy genera la web estática en `_site/`, con PWA básica para funcionar sin conexión después de la primera visita. No necesita cuentas ni claves.
 
 ## Probar en local
 
