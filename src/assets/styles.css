@@ -44,7 +44,9 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .meaning-edit{display:flex;gap:.5rem;margin-top:.6rem}
 .meaning-edit input{flex:1;min-width:0;font:inherit;padding:.6rem .8rem;border:2px solid var(--line);border-radius:10px}
 .vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.6rem}
-.vocab div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem}
+.vocab div,.vocab-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem}
+.vocab-item{font:inherit;font-weight:400;color:var(--ink);text-align:left;cursor:pointer;min-height:0}
+.vocab-item:hover,.vocab-item:focus-visible{border-color:var(--brand);outline:2px solid #123c3344}
 .vocab b{display:block;font-size:1.05rem}
 .vocab small{color:var(--muted);display:block}
 .progress{height:12px;background:#e8e2d0;border-radius:999px;overflow:hidden}

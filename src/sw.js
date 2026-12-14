@@ -1,5 +1,8 @@
-/* Canta Alemán — offline básico: guarda la app en el dispositivo. */
-const CACHE = "canta-aleman-v3";
+/* Canta Alemán — offline básico sin quedarse con versiones viejas.
+   Páginas: primero la red (así las correcciones llegan enseguida) y, si no
+   hay conexión, la copia guardada. Assets: copia guardada y actualización
+   en segundo plano. */
+const CACHE = "canta-aleman-v4";
 const ASSETS = ["./", "index.html", "assets/styles.css", "assets/app.js", "assets/monetization.js", "premium/", "privacidad/", "manifest.webmanifest", "icon.svg"];
 
 self.addEventListener("install", event => {
@@ -14,13 +17,38 @@ self.addEventListener("activate", event => {
 });
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
-  event.respondWith(
-    caches.match(event.request, { ignoreSearch: true }).then(cached =>
-      cached || fetch(event.request).then(response => {
-        const copy = response.clone();
-        caches.open(CACHE).then(cache => cache.put(event.request, copy));
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+
+  const isPage = event.request.mode === "navigate" ||
+    url.pathname.endsWith("/") || url.pathname.endsWith(".html");
+
+  if (isPage){
+    event.respondWith(
+      fetch(event.request).then(response => {
+        if (response.ok){
+          const copy = response.clone();
+          caches.open(CACHE).then(cache => cache.put(event.request, copy));
+        }
         return response;
-      }).catch(() => caches.match("index.html"))
-    )
+      }).catch(() =>
+        caches.match(event.request, { ignoreSearch: true })
+          .then(cached => cached || caches.match("index.html"))
+      )
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.match(event.request, { ignoreSearch: true }).then(cached => {
+      const network = fetch(event.request).then(response => {
+        if (response.ok){
+          const copy = response.clone();
+          caches.open(CACHE).then(cache => cache.put(event.request, copy));
+        }
+        return response;
+      }).catch(() => cached);
+      return cached || network;
+    })
   );
 });

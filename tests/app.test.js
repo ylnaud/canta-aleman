@@ -70,6 +70,14 @@ for (const c of canciones){
   assert.ok(c.texto.length > 500, c.titulo + " trae la letra completa");
   const ex = app.generateExercises(app.splitPhrases(c.texto), "normal", rnd);
   assert.ok(ex.length >= 10, c.titulo + " genera ejercicios");
+  // Guía en español completa: ninguna frase de la canción sin significado.
+  const significados = {};
+  for (const [frase, significado] of Object.entries(c.significados || {})){
+    significados[app.normalizePhrase(frase)] = significado;
+  }
+  for (const p of app.uniquePhrases(app.splitPhrases(c.texto))){
+    assert.ok(significados[p.key], `${c.titulo}: falta el significado de «${p.text}»`);
+  }
 }
 
 // Monetización: sin IDs reales no se activa nada; valores falsos se ignoran
@@ -89,5 +97,12 @@ assert.doesNotMatch(indexHtml, /ca-pub-\d/);
 assert.ok(fs.existsSync(path.join(__dirname, "../src/premium.html")));
 assert.ok(fs.existsSync(path.join(__dirname, "../src/privacidad.html")));
 assert.ok(!fs.existsSync(path.join(__dirname, "../src/ads.txt")), "no debe existir ads.txt falso");
+
+// La app usa la guía de las canciones y el service worker no congela versiones
+const appJs = fs.readFileSync(path.join(__dirname, "../src/assets/app.js"), "utf8");
+assert.match(appJs, /songMeanings\[key\]/, "la guía de canciones se usa al buscar significados");
+const swJs = fs.readFileSync(path.join(__dirname, "../src/sw.js"), "utf8");
+assert.match(swJs, /canta-aleman-v4/, "caché renovada para que llegue la corrección");
+assert.match(swJs, /isPage/, "las páginas se piden primero a la red");
 
 console.log("OK: todas las pruebas de Canta Alemán pasan.");

@@ -281,6 +281,23 @@ if (typeof document !== "undefined"){
   let session = null;
   let currentAnswered = false;
 
+  /* Canciones precargadas (vienen en la página, con su guía en español) */
+  const cancionesPrecargadas = (() => {
+    try {
+      const el = document.getElementById("canciones-data");
+      const data = el ? JSON.parse(el.textContent) : [];
+      return Array.isArray(data) ? data : [];
+    } catch { return []; }
+  })();
+  /* Significados de las canciones precargadas, por frase normalizada.
+     Así la guía sale completa aunque la letra se pegue a mano. */
+  const songMeanings = {};
+  for (const cancion of cancionesPrecargadas){
+    for (const [frase, significado] of Object.entries(cancion.significados || {})){
+      songMeanings[normalizePhrase(frase)] = significado;
+    }
+  }
+
   const meanings = () => load(LS.meanings, {});
   const stats = () => load(LS.stats, { answered:0, correct:0, mastered:0, sessions:0 });
   const errors = () => load(LS.errors, {});
@@ -294,7 +311,10 @@ if (typeof document !== "undefined"){
       `<span>🔁 Para repasar: ${errCount}</span>`;
   }
   function speak(text, rate = 0.92){
-    if (!("speechSynthesis" in window)) return;
+    if (!("speechSynthesis" in window)){
+      alert("Este navegador no puede leer en voz alta. Prueba con Chrome en el móvil para escuchar el alemán y hacer el dictado.");
+      return;
+    }
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "de-DE"; u.rate = rate;
@@ -304,9 +324,13 @@ if (typeof document !== "undefined"){
   }
   function meaningOf(phrase){
     const key = normalizePhrase(phrase);
-    return meanings()[key] || PHRASEBOOK[key] || null;
+    // Lo que el usuario escribió manda; después, la guía de las canciones
+    // precargadas; por último, el fraseario general.
+    return meanings()[key] || songMeanings[key] || PHRASEBOOK[key] || null;
   }
-  function buildGuide(){
+  function buildGuide(options = {}){
+    const scroll = options.scroll !== false;
+    const keepScrollY = options.keepScroll ? window.scrollY : null;
     const text = $("texto").value.trim();
     if (!text){ $("texto").focus(); return; }
     save(LS.text, text);
@@ -348,24 +372,28 @@ if (typeof document !== "undefined"){
         const value = input.value.trim();
         if (!value) return;
         const all = meanings(); all[p.key] = value; save(LS.meanings, all);
-        buildGuide();
+        buildGuide({ keepScroll: true });
       });
       box.appendChild(div);
     }
     const vocab = keyVocabulary(phrases);
     $("vocabulario").innerHTML = vocab.length ? "" : "<p class='hint'>Sin vocabulario clave todavía.</p>";
     for (const v of vocab){
-      const d = document.createElement("div");
+      const d = document.createElement("button");
+      d.type = "button";
+      d.className = "vocab-item";
       d.innerHTML = `<b lang="de"></b><span></span><small></small>`;
       d.querySelector("b").textContent = v.word;
       d.querySelector("span").textContent = v.meaning || "significado por guardar";
       d.querySelector("small").textContent = `/${v.pron}/ · aparece ${v.count} ${v.count === 1 ? "vez" : "veces"}`;
       d.title = "Tocar para escuchar";
+      d.setAttribute("aria-label", `Escuchar ${v.word}`);
       d.addEventListener("click", () => speak(v.word, 0.8));
       $("vocabulario").appendChild(d);
     }
     $("guia-card").classList.remove("hidden");
-    $("guia-card").scrollIntoView({ behavior:"smooth", block:"start" });
+    if (keepScrollY !== null) window.scrollTo(0, keepScrollY);
+    else if (scroll) $("guia-card").scrollIntoView({ behavior:"smooth", block:"start" });
   }
 
   function startExercises(fromErrors = false){
@@ -534,14 +562,7 @@ if (typeof document !== "undefined"){
     $("ex-next").focus();
   }
 
-  /* ---------- Canciones precargadas (vienen en la página) ---------- */
-  const cancionesPrecargadas = (() => {
-    try {
-      const el = document.getElementById("canciones-data");
-      const data = el ? JSON.parse(el.textContent) : [];
-      return Array.isArray(data) ? data : [];
-    } catch { return []; }
-  })();
+  /* ---------- Canciones precargadas: tocar una abre su guía ---------- */
   document.querySelectorAll("[data-song-index]").forEach(btn => {
     btn.addEventListener("click", () => {
       const cancion = cancionesPrecargadas[Number(btn.dataset.songIndex)];
@@ -577,7 +598,8 @@ if (typeof document !== "undefined"){
   const savedDifficulty = load(LS.difficulty, "normal");
   if (["facil","normal","dificil"].includes(savedDifficulty)) $("dificultad").value = savedDifficulty;
   renderStats();
-  if (savedText) buildGuide();
+  // Si había un texto guardado, la guía queda preparada sin saltar la página.
+  if (savedText) buildGuide({ scroll: false });
 
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")){
     navigator.serviceWorker.register("sw.js").catch(() => {});

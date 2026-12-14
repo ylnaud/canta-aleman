@@ -1,6 +1,9 @@
 // Canciones precargadas de Duanly (las mismas lecciones guardadas en su app).
-// Sin API y sin IA: son datos estáticos que Eleventy incrusta en la página.
-module.exports = [
+// Sin API y sin IA: son datos estáticos que Eleventy incrusta en la página,
+// incluida la guía en español frase por frase (lib/guia-canciones.js).
+const guiaCanciones = require("../../lib/guia-canciones");
+
+const canciones = [
   {
     titulo: "Ich bin genug",
     texto: `Ich sehe mein Spiegelbild im Licht,
@@ -255,3 +258,8 @@ In deinen Armen endet jede Angst,
 weil du meine größte Liebe bist.`,
   },
 ];
+
+module.exports = canciones.map(cancion => ({
+  ...cancion,
+  significados: guiaCanciones[cancion.titulo] || {},
+}));
