@@ -7,13 +7,15 @@ Estado: **preparado, sin cobros ni anuncios reales activos**. La práctica actua
 - **Gratis:** canciones precargadas, texto propio, guía frase por frase en español, ejercicios básicos y repetición de errores. Con anuncios discretos cuando AdSense esté aprobado.
 - **Premium — 4,99 €/mes:** sin anuncios y ventajas avanzadas cuando existan cuentas de usuario y activación automática. Hoy el botón dice «Premium próximamente» si no hay enlace de pago configurado.
 
-## Variables públicas de build en Cloudflare Pages
+## Variables públicas de build en Cloudflare Workers
 
-Configúralas en **Cloudflare Pages → canta-aleman → Settings → Environment variables** y vuelve a desplegar. Son valores públicos que Eleventy incrusta en la web; **nunca pongas claves secretas**.
+El proyecto es un **Worker** (no Pages): https://canta-aleman.thyronemiguelvegasantana-c6e.workers.dev/
+
+Configúralas en **Workers y Pages → canta-aleman → Settings → Build → Build variables and secrets** y vuelve a desplegar. Son valores públicos que Eleventy incrusta en la web; **nunca pongas claves secretas**.
 
 | Variable | Ejemplo de formato | Cuándo |
 |---|---|---|
-| `SITE_URL` | `https://canta-aleman.pages.dev` | Si cambia el dominio |
+| `SITE_URL` | `https://canta-aleman.thyronemiguelvegasantana-c6e.workers.dev` | Si cambia el dominio |
 | `ADSENSE_PUBLISHER_ID` | `ca-pub-` + dígitos reales | Tras aprobación de AdSense |
 | `ADSENSE_SLOT_HOME` | ID numérico del bloque | Tras crear el bloque en AdSense |
 | `ADSENSE_SLOT_FOOTER` | ID numérico del bloque | Tras crear el bloque en AdSense |
@@ -33,7 +35,7 @@ Sin `ADSENSE_PUBLISHER_ID`, no se carga ningún script publicitario. Con ID vál
 
 1. Crear la cuenta Stripe del titular, completar identidad, banco e impuestos. Primero trabajar en **modo prueba**.
 2. Crear producto/precio recurrente de 4,99 €/mes y un Payment Link de prueba; poner su URL pública en `STRIPE_PAYMENT_LINK_URL`.
-3. Antes de cobrar en vivo hace falta backend/cuentas: un Worker o servidor que reciba webhooks de Stripe, verifique la firma y active/desactive Premium por usuario. Las claves secretas (`STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`) van solo como secretos del Worker/servidor, nunca en este repo ni en variables públicas de Pages.
+3. Antes de cobrar en vivo hace falta backend/cuentas: un Worker o servidor que reciba webhooks de Stripe, verifique la firma y active/desactive Premium por usuario. Las claves secretas (`STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`) van solo como secretos del Worker/servidor, nunca en este repo ni en variables públicas de build.
 4. Probar alta, renovación, cancelación y pago fallido en modo prueba. Solo después cambiar al Payment Link en vivo.
 5. Revisar obligaciones fiscales/legales de vender suscripciones desde España.
 
