@@ -91,7 +91,7 @@ assert.strictEqual(siteConfig.validSlot("abc"), "");
 assert.strictEqual(siteConfig.validStripePaymentLink("https://example.com/pay"), "");
 assert.strictEqual(siteConfig.validStripePaymentLink("https://buy.stripe.com/test_123"), "https://buy.stripe.com/test_123");
 const indexHtml = fs.readFileSync(path.join(__dirname, "../src/index.html"), "utf8");
-assert.match(indexHtml, /Canta Alemán by PolyLingua/);
+assert.match(indexHtml, /Canta Alemán/);
 assert.match(indexHtml, /premium\//);
 assert.doesNotMatch(indexHtml, /ca-pub-\d/);
 assert.ok(fs.existsSync(path.join(__dirname, "../src/premium.html")));

@@ -1,4 +1,4 @@
-# Monetización de Canta Alemán by PolyLingua
+# Monetización de Canta Alemán
 
 Estado: **preparado, sin cobros ni anuncios reales activos**. La práctica actual no está bloqueada.
 
@@ -41,4 +41,4 @@ Sin `ADSENSE_PUBLISHER_ID`, no se carga ningún script publicitario. Con ID vál
 
 ## Ingresos reales
 
-El código por sí solo no genera ingresos: hacen falta aprobación de AdSense o Stripe en vivo, tráfico constante y, para Premium, cuentas con activación automática. YouTube/PolyLingua pueden llevar tráfico a Canta Alemán.
+El código por sí solo no genera ingresos: hacen falta aprobación de AdSense o Stripe en vivo, tráfico constante y, para Premium, cuentas con activación automática. YouTube/Frasuna pueden llevar tráfico a Canta Alemán.

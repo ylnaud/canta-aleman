@@ -1,4 +1,4 @@
-# Canta Alemán by PolyLingua
+# Canta Alemán
 
 Aprende alemán con canciones: frases, pronunciación, ejercicios de rellenar huecos y repetición inteligente cuando fallas.
 

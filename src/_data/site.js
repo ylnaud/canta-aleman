@@ -33,7 +33,7 @@ module.exports = function () {
   const adsensePublisherId = validAdsenseId(process.env.ADSENSE_PUBLISHER_ID);
   const stripePaymentLinkUrl = validStripePaymentLink(process.env.STRIPE_PAYMENT_LINK_URL);
   return {
-    name: "Canta Alemán by PolyLingua",
+    name: "Canta Alemán",
     shortName: "Canta Alemán",
     url: siteUrl(process.env.SITE_URL),
     description: "Aprende alemán con canciones: guía por frases en español, pronunciación y ejercicios que repiten lo que fallas.",

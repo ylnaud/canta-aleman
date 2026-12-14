@@ -6,6 +6,8 @@
 # Deploy command `npx wrangler deploy`, raíz `/`.
 name = "canta-aleman"
 compatibility_date = "2026-08-26"
+# Activa la URL pública *.workers.dev del Worker (sin esto responde 404).
+workers_dev = true
 
 [assets]
 directory = "./_site"
