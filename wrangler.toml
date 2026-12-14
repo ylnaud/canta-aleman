@@ -10,3 +10,8 @@ compatibility_date = "2026-08-26"
 [assets]
 directory = "./_site"
 html_handling = "auto-trailing-slash"
+
+# Aunque el panel no tenga build command, `wrangler deploy` compila
+# Eleventy antes de subir los assets.
+[build]
+command = "npm run build"
