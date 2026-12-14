@@ -4,8 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#123c33">
-  <meta name="description" content="Aprende alemán con canciones: guía por frases en español y ejercicios sin API ni IA.">
-  <title>Canta Alemán — Aprende alemán con canciones</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="canonical" href="{{ site.url }}/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ site.name }} — Aprende alemán con canciones">
+  <meta property="og:description" content="{{ site.description }}">
+  <meta property="og:url" content="{{ site.url }}/">
+  <meta name="twitter:card" content="summary">
+  <title>{{ site.name }} — Aprende alemán con canciones</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/styles.css">
@@ -13,10 +20,11 @@
 <body>
   <header class="hero">
     <div class="hero-inner">
-      <p class="eyebrow">🎵 Sin API · Sin IA · Todo en tu móvil</p>
+      <p class="eyebrow">🎵 Canta Alemán by PolyLingua</p>
       <h1>Canta Alemán</h1>
       <p class="subtitle">Pega una canción o un texto en alemán. Primero lo entiendes frase por frase en español. Después practicas con ejercicios.</p>
       <div class="stats" id="stats" aria-live="polite"></div>
+      <nav class="topnav" aria-label="Principal"><a href="premium/">Premium</a><a href="privacidad/">Privacidad</a></nav>
     </div>
   </header>
 
@@ -34,6 +42,8 @@
         {% endfor %}
       </div>
     </section>
+
+    {% if site.adsenseSlotHome %}<aside class="ad-slot" data-ad-slot="{{ site.adsenseSlotHome }}" aria-label="Publicidad" hidden><span>Publicidad</span></aside>{% endif %}
 
     <section class="card" aria-labelledby="paso1">
       <h2 id="paso1"><span class="step">1</span> O pega tu propio texto en alemán</h2>
@@ -78,12 +88,21 @@
       </div>
     </section>
 
+    <section class="card premium-teaser" aria-labelledby="premium-titulo">
+      <h2 id="premium-titulo">Gratis para practicar · Premium sin anuncios</h2>
+      <p>Usa las canciones, tu propio texto, la guía en español y los ejercicios básicos gratis. Premium costará {{ site.premiumPrice }} cuando se active, sin anuncios y con ventajas avanzadas.</p>
+      <a class="button-link" href="premium/">Ver planes</a>
+    </section>
+    {% if site.adsenseSlotFooter %}<aside class="ad-slot" data-ad-slot="{{ site.adsenseSlotFooter }}" aria-label="Publicidad" hidden><span>Publicidad</span></aside>{% endif %}
     <footer>
-      <p>Canta Alemán funciona sin cuentas y sin claves. Las frases desconocidas no se inventan: puedes escribir su significado y quedará guardado.</p>
+      <p><strong>{{ site.name }}</strong> funciona hoy sin cuentas y sin claves. Las frases desconocidas no se inventan: puedes escribir su significado y quedará guardado.</p>
+      <p><a href="premium/">Premium</a> · <a href="privacidad/">Privacidad</a></p>
     </footer>
   </main>
 
   <script id="canciones-data" type="application/json">{{ canciones | dump | safe }}</script>
+  <script id="monetization-config" type="application/json">{"adsensePublisherId":{{ site.adsensePublisherId | dump | safe }}}</script>
+  <script src="assets/monetization.js" defer></script>
   <script src="assets/app.js"></script>
 </body>
 </html>

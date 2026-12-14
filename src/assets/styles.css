@@ -77,3 +77,20 @@ footer{color:var(--muted);font-size:.92rem;text-align:center;padding:0 1rem}
 .song:hover,.song:focus-visible{border-color:#123c33;outline:2px solid #123c3344}
 .song-title{font-weight:700;color:#123c33}
 .song-first{font-size:.85rem;color:#6b6655}
+
+/* Monetización: navegación, planes, anuncios y consentimiento */
+.topnav{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.topnav a{color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:.45rem .9rem;text-decoration:none;font-weight:700}
+.topnav a:hover,.topnav a:focus-visible{background:rgba(255,255,255,.16)}
+.button-link{display:inline-block;border:2px solid var(--brand);color:var(--brand);background:#fff;border-radius:999px;padding:.65rem 1.1rem;font-weight:700;text-decoration:none}
+.primary-link{background:var(--brand);color:#fff}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.1rem}
+.plan ul{padding-left:1.2rem}.plan li{margin:.45rem 0}
+.plan.featured{border:2px solid var(--accent)}
+.price{font-size:2rem;font-weight:800;margin:.2rem 0}
+.badge{display:inline-block;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:.2rem .7rem;font-weight:800;font-size:.85rem}
+.premium-teaser{border-color:var(--accent)}
+.ad-slot{min-height:100px;border:1px dashed var(--line);border-radius:var(--radius);background:#fffdf7;padding:.6rem;text-align:center;color:var(--muted)}
+.ad-slot>span{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.4rem}
+.consent{position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:20;max-width:720px;margin:auto;background:var(--card);color:var(--ink);border:2px solid var(--brand);border-radius:var(--radius);padding:1rem;box-shadow:0 16px 40px rgba(0,0,0,.25)}
+.consent p{margin:0}.prose code{background:#eef6f1;padding:.1rem .3rem;border-radius:6px}

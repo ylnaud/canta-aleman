@@ -1,4 +1,4 @@
-# Canta Alemán
+# Canta Alemán by PolyLingua
 
 Aprende alemán con canciones: frases, pronunciación, ejercicios de rellenar huecos y repetición inteligente cuando fallas.
 
@@ -29,3 +29,7 @@ npm test         # pruebas de la lógica y de las canciones precargadas
 4. Deploy. Cada push a `main` publicará la nueva versión automáticamente.
 
 También funciona en GitHub Pages, Netlify o Vercel con el mismo build: es 100% estática.
+
+## Monetización
+
+Gratis con anuncios cuando AdSense esté aprobado y Premium sin anuncios por 4,99 €/mes cuando Stripe y las cuentas estén activos. Hoy no se cobra nada y no se cargan anuncios sin un ID real. Pasos y variables: [MONETIZACION.md](MONETIZACION.md).

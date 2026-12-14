@@ -1,6 +1,6 @@
 /* Canta Alemán — offline básico: guarda la app en el dispositivo. */
-const CACHE = "canta-aleman-v2";
-const ASSETS = ["./", "index.html", "assets/styles.css", "assets/app.js", "manifest.webmanifest", "icon.svg"];
+const CACHE = "canta-aleman-v3";
+const ASSETS = ["./", "index.html", "assets/styles.css", "assets/app.js", "assets/monetization.js", "premium/", "privacidad/", "manifest.webmanifest", "icon.svg"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));

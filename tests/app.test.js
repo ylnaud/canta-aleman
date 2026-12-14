@@ -72,4 +72,22 @@ for (const c of canciones){
   assert.ok(ex.length >= 10, c.titulo + " genera ejercicios");
 }
 
+// Monetización: sin IDs reales no se activa nada; valores falsos se ignoran
+const fs = require("node:fs");
+const path = require("node:path");
+const siteConfig = require("../src/_data/site.js");
+assert.strictEqual(siteConfig.validAdsenseId(""), "");
+assert.strictEqual(siteConfig.validAdsenseId("ca-pub-falso"), "");
+assert.strictEqual(siteConfig.validAdsenseId("ca-pub-1234567890123456"), "ca-pub-1234567890123456");
+assert.strictEqual(siteConfig.validSlot("abc"), "");
+assert.strictEqual(siteConfig.validStripePaymentLink("https://example.com/pay"), "");
+assert.strictEqual(siteConfig.validStripePaymentLink("https://buy.stripe.com/test_123"), "https://buy.stripe.com/test_123");
+const indexHtml = fs.readFileSync(path.join(__dirname, "../src/index.html"), "utf8");
+assert.match(indexHtml, /Canta Alemán by PolyLingua/);
+assert.match(indexHtml, /premium\//);
+assert.doesNotMatch(indexHtml, /ca-pub-\d/);
+assert.ok(fs.existsSync(path.join(__dirname, "../src/premium.html")));
+assert.ok(fs.existsSync(path.join(__dirname, "../src/privacidad.html")));
+assert.ok(!fs.existsSync(path.join(__dirname, "../src/ads.txt")), "no debe existir ads.txt falso");
+
 console.log("OK: todas las pruebas de Canta Alemán pasan.");

@@ -1,0 +1,62 @@
+---
+permalink: /premium/index.html
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123c33">
+  <meta name="description" content="Canta Alemán by PolyLingua Premium: aprende alemán con canciones sin anuncios por 4,99 €/mes cuando se active.">
+  <link rel="canonical" href="{{ site.url }}/premium/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="Premium — {{ site.name }}">
+  <meta property="og:description" content="Gratis para practicar; Premium sin anuncios y con ventajas avanzadas.">
+  <meta property="og:url" content="{{ site.url }}/premium/">
+  <meta name="twitter:card" content="summary">
+  <title>Premium — {{ site.name }}</title>
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <header class="hero"><div class="hero-inner">
+    <p class="eyebrow">{{ site.name }}</p>
+    <h1>Aprende cantando, a tu ritmo</h1>
+    <p class="subtitle">La versión gratuita seguirá sirviendo para practicar. Premium quitará los anuncios y añadirá ventajas avanzadas cuando las cuentas estén activas.</p>
+    <nav class="topnav" aria-label="Principal"><a href="../">Practicar</a><a href="../privacidad/">Privacidad</a></nav>
+  </div></header>
+  <main class="wrap">
+    <section class="plans" aria-label="Planes">
+      <article class="card plan">
+        <h2>Gratis</h2><p class="price">0 €</p>
+        <ul>
+          <li>Canciones precargadas y tu propio texto en alemán</li>
+          <li>Guía frase por frase en español</li>
+          <li>Ejercicios básicos y repetición de errores</li>
+          <li>Progreso guardado en tu navegador</li>
+          <li>Con anuncios discretos cuando AdSense esté aprobado</li>
+        </ul>
+        <a class="button-link" href="../">Empezar gratis</a>
+      </article>
+      <article class="card plan featured">
+        <p class="badge">Próximamente</p>
+        <h2>Premium</h2><p class="price">{{ site.premiumPrice }}</p>
+        <ul>
+          <li>Sin anuncios</li>
+          <li>Ventajas avanzadas de repaso y progreso</li>
+          <li>Nuevas colecciones y funciones Premium cuando estén listas</li>
+          <li>Apoyas directamente el proyecto</li>
+        </ul>
+        {% if site.stripePaymentLinkUrl %}
+          <a class="button-link primary-link" href="{{ site.stripePaymentLinkUrl }}" rel="noopener">Suscribirme con Stripe</a>
+          <p class="hint">El pago se realiza en Stripe. La activación automática de ventajas requiere la cuenta/backend indicada en la documentación del proyecto.</p>
+        {% else %}
+          <button type="button" disabled aria-disabled="true">Premium próximamente</button>
+          <p class="hint">Todavía no se cobra nada: falta activar la cuenta de Stripe y las cuentas de usuario.</p>
+        {% endif %}
+      </article>
+    </section>
+    <section class="card"><h2>Sin letra pequeña</h2><p>Hoy no necesitas cuenta ni tarjeta para usar Canta Alemán. No bloqueamos tu práctica actual. Cuando Premium se active, el precio y la cancelación se mostrarán antes de pagar en la pasarela segura de Stripe.</p></section>
+  </main>
+</body></html>
