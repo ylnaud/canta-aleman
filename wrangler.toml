@@ -1,4 +1,11 @@
-# Cloudflare Pages: salida del build de Eleventy
+# Cloudflare Workers (Static Assets): el proyecto de Duanly se creó como
+# Worker, no como Pages. Workers Builds ejecuta `npx wrangler deploy`, que
+# rechaza la configuración de Pages (pages_build_output_dir) y necesita este
+# bloque [assets] para subir la salida de Eleventy (_site/).
+# Ajustes en el panel: Build command `npm run build`,
+# Deploy command `npx wrangler deploy`, raíz `/`.
 name = "canta-aleman"
-pages_build_output_dir = "_site"
 compatibility_date = "2026-12-14"
+
+[assets]
+directory = "./_site"

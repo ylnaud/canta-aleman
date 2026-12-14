@@ -20,11 +20,14 @@ function validStripePaymentLink(value) {
   } catch { return ""; }
 }
 function siteUrl(value) {
-  const url = clean(value) || "https://canta-aleman.pages.dev";
+  // URL pública real: el proyecto se creó como Worker (no Pages), así que
+  // vive en workers.dev. SITE_URL en el panel puede sustituirla si hay dominio.
+  const fallback = "https://canta-aleman.thyronemiguelvegasantana-c6e.workers.dev";
+  const url = clean(value) || fallback;
   try {
     const parsed = new URL(url);
-    return parsed.protocol === "https:" ? parsed.origin : "https://canta-aleman.pages.dev";
-  } catch { return "https://canta-aleman.pages.dev"; }
+    return parsed.protocol === "https:" ? parsed.origin : fallback;
+  } catch { return fallback; }
 }
 module.exports = function () {
   const adsensePublisherId = validAdsenseId(process.env.ADSENSE_PUBLISHER_ID);

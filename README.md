@@ -21,12 +21,16 @@ npm run build    # genera _site/
 npm test         # pruebas de la lógica y de las canciones precargadas
 ```
 
-## Desplegar en Cloudflare Pages
+## Desplegar en Cloudflare (Workers)
 
-1. En Cloudflare: **Workers & Pages → Create → Pages → Connect to Git**.
-2. Elige el repositorio `ylnaud/canta-aleman`, rama `main`.
-3. Framework preset: **Eleventy** (o None). Build command: `npm run build`. Build output directory: `_site`.
-4. Deploy. Cada push a `main` publicará la nueva versión automáticamente.
+El proyecto está creado como **Worker** (no Pages), con Workers Builds conectado a GitHub. URL pública: https://canta-aleman.thyronemiguelvegasantana-c6e.workers.dev/
+
+1. En Cloudflare: **Workers y Pages → canta-aleman → Settings → Build**.
+2. Repositorio `ylnaud/canta-aleman`, rama `main`, raíz `/`.
+3. Build command: `npm run build`. Deploy command: `npx wrangler deploy`.
+4. `wrangler.toml` declara `[assets] directory = "./_site"`, así que Wrangler sube la salida de Eleventy como archivos estáticos. Cada push a `main` publica la nueva versión automáticamente.
+
+Ojo: con la antigua configuración de Pages (`pages_build_output_dir`) el deploy de Workers fallaba y la URL respondía 404.
 
 También funciona en GitHub Pages, Netlify o Vercel con el mismo build: es 100% estática.
 
