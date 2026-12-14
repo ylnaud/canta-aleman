@@ -1,0 +1,63 @@
+"use strict";
+const assert = require("node:assert");
+const app = require("../app.js");
+
+// Fraseario: frases clave de la canción
+assert.strictEqual(app.PHRASEBOOK["ich bin genug"], "Soy suficiente.");
+assert.strictEqual(app.PHRASEBOOK["ich bin frei"], "Soy libre.");
+assert.strictEqual(app.PHRASEBOOK["ich bin nicht perfekt"], "No soy perfecto.");
+assert.strictEqual(app.PHRASEBOOK["ich steh wieder auf"], "Me levanto de nuevo.");
+assert.strictEqual(app.PHRASEBOOK["ich stehe wieder auf"], "Me levanto de nuevo.");
+
+// División por frases y repeticiones (estribillo)
+const text = "Ich bin genug.\nIch bin frei.\nIch bin genug.\nIch steh wieder auf!";
+const phrases = app.splitPhrases(text);
+assert.strictEqual(phrases.length, 4);
+const uniques = app.uniquePhrases(phrases);
+assert.strictEqual(uniques.length, 3);
+assert.strictEqual(uniques[0].count, 2);
+
+// Idea general y vocabulario
+const idea = app.generalIdea(uniques.map(p => p.text), 3);
+assert.match(idea, /Idea general/);
+const vocab = app.keyVocabulary(phrases);
+assert.ok(vocab.some(v => v.word === "genug" && v.meaning === "suficiente"));
+assert.ok(vocab.some(v => v.word === "frei"));
+
+// Pronunciación aproximada
+assert.match(app.pronouncePhrase("Ich bin genug"), /ij bin/);
+
+// Ejercicios desde el texto: tipos variados y respuestas presentes en el texto
+let seed = 42;
+const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+const exercises = app.generateExercises(
+  ["Ich bin genug.", "Ich bin frei.", "Ich bin nicht perfekt.", "Ich steh wieder auf.", "Ich gebe nicht auf."],
+  "normal", rnd);
+assert.ok(exercises.length >= 4, "debe generar ejercicios");
+assert.ok(exercises.some(e => e.type === "fill"), "debe incluir rellenar huecos");
+for (const ex of exercises){
+  if (ex.type === "fill" || ex.type === "choice"){
+    assert.ok(app.wordsOf(ex.phrase).includes(ex.target), "la respuesta sale del texto");
+  }
+  if (ex.type === "choice") assert.ok(ex.options.includes(ex.target));
+  if (ex.type === "order") assert.deepStrictEqual([...ex.shuffled].sort(), [...ex.words].sort());
+}
+
+// Repetición: fallo vuelve; hacen falta 2 aciertos seguidos para dominar
+const session = app.createSession(exercises.slice(0, 3));
+const firstId = session.queue[0].ex.id;
+let r = app.answerCurrent(session, false);
+assert.strictEqual(r.masteredNow, false);
+assert.ok(session.queue.some(i => i.ex.id === firstId), "el fallo vuelve a la cola");
+assert.strictEqual(session.mastered, 0);
+// Acierta todo hasta terminar: cada ejercicio necesita 2 aciertos seguidos
+let guard = 0;
+while (session.queue.length && guard++ < 100) app.answerCurrent(session, true);
+assert.strictEqual(session.queue.length, 0);
+assert.strictEqual(session.mastered, 3);
+
+// Normalización de respuestas (umlauts y mayúsculas)
+assert.strictEqual(app.normalizeAnswer("  Genug! "), app.normalizeAnswer("genug"));
+assert.strictEqual(app.normalizeAnswer("schön"), app.normalizeAnswer("schon"));
+
+console.log("OK: todas las pruebas de Canta Alemán pasan.");
