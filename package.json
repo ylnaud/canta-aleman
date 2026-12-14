@@ -1,0 +1,17 @@
+{
+  "name": "canta-aleman",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aprende alemán con canciones: guía por frases en español y ejercicios sin API ni IA. Hecho con Eleventy.",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve",
+    "test": "node tests/app.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0"
+  }
+}

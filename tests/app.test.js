@@ -1,6 +1,6 @@
 "use strict";
 const assert = require("node:assert");
-const app = require("../app.js");
+const app = require("../src/assets/app.js");
 
 // Fraseario: frases clave de la canción
 assert.strictEqual(app.PHRASEBOOK["ich bin genug"], "Soy suficiente.");
@@ -59,5 +59,17 @@ assert.strictEqual(session.mastered, 3);
 // Normalización de respuestas (umlauts y mayúsculas)
 assert.strictEqual(app.normalizeAnswer("  Genug! "), app.normalizeAnswer("genug"));
 assert.strictEqual(app.normalizeAnswer("schön"), app.normalizeAnswer("schon"));
+
+// Canciones precargadas (datos de Eleventy): las 6 de Duanly
+const canciones = require("../src/_data/canciones.js");
+assert.strictEqual(canciones.length, 6, "deben venir 6 canciones precargadas");
+assert.deepStrictEqual(canciones.map(c => c.titulo), [
+  "Ich bin genug", "Mach die Augen auf", "Ich will etwas Größeres finden",
+  "Ich renn durch den Regen", "Bleib bei mir", "In deinen Armen"]);
+for (const c of canciones){
+  assert.ok(c.texto.length > 500, c.titulo + " trae la letra completa");
+  const ex = app.generateExercises(app.splitPhrases(c.texto), "normal", rnd);
+  assert.ok(ex.length >= 10, c.titulo + " genera ejercicios");
+}
 
 console.log("OK: todas las pruebas de Canta Alemán pasan.");
