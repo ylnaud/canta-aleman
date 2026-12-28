@@ -15,6 +15,7 @@ main = "worker.js"
 
 [assets]
 directory = "./_site"
+binding = "ASSETS"
 html_handling = "auto-trailing-slash"
 # El Worker manda primero: si los assets respondieran antes, la app
 # antigua seguiría visible y nunca habría redirección.
