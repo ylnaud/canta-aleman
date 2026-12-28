@@ -8,10 +8,17 @@ name = "canta-aleman"
 compatibility_date = "2026-08-26"
 # Activa la URL pública *.workers.dev del Worker (sin esto responde 404).
 workers_dev = true
+# Desde el 2026-12-28 Canta Alemán vive dentro de Frasuna: worker.js
+# redirige (301) todo el enlace antiguo a
+# https://frasuna.com/es/de/canta-aleman/ . No borrar este Worker.
+main = "worker.js"
 
 [assets]
 directory = "./_site"
 html_handling = "auto-trailing-slash"
+# El Worker manda primero: si los assets respondieran antes, la app
+# antigua seguiría visible y nunca habría redirección.
+run_worker_first = true
 
 # Aunque el panel no tenga build command, `wrangler deploy` compila
 # Eleventy antes de subir los assets.
